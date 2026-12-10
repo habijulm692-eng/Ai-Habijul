@@ -1,0 +1,31 @@
+/* App shell: sidebar, header, conversation workspace, composer */
+.app { display: flex; height: 100%; height: 100dvh; }
+
+.sidebar { width: var(--sidebar-w); flex: none; display: flex; flex-direction: column; gap: 12px; padding: 14px; background: var(--surface); border-right: 1px solid var(--border); transition: margin-left .3s var(--ease), transform .3s var(--ease); }
+body.sidebar-collapsed .sidebar { margin-left: calc(var(--sidebar-w) * -1); }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
+.sidebar-close { display: none; }
+.new-chat { width: 100%; justify-content: center; }
+.side-search { display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--muted); }
+.side-search input { flex: 1; min-width: 0; background: none; border: 0; padding: 9px 0; outline: none; color: var(--text); }
+.side-search:focus-within { border-color: var(--accent); }
+.conv-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; margin: 0 -6px; padding: 0 6px; }
+.sidebar-foot { border-top: 1px solid var(--border); padding-top: 12px; }
+.sidebar-foot .btn { width: 100%; justify-content: flex-start; }
+.backdrop { display: none; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); z-index: 5; }
+.topbar-spacer { flex: 1; }
+.skill-pick select { max-width: 170px; padding: 7px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); font-size: 13px; }
+
+.chat { flex: 1; overflow-y: auto; scroll-behavior: smooth; overscroll-behavior: contain; }
+.messages { max-width: var(--content-w); margin: 0 auto; padding: 24px 18px 32px; display: flex; flex-direction: column; gap: 22px; min-height: 100%; }
+
+.composer { padding: 6px 18px calc(10px + env(safe-area-inset-bottom)); max-width: calc(var(--content-w) + 36px); width: 100%; margin: 0 auto; }
+.composer-box { display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 16px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; box-shadow: var(--shadow); }
+.composer-box:focus-within { border-color: var(--accent); }
+.composer textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: none; padding: 8px 0; max-height: 220px; line-height: 1.5; }
+.composer textarea::placeholder { color: var(--muted); }
+.composer-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }

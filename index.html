@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nimbus Chat — Gemini &amp; Groq AI Chatbot</title>
+  <meta name="description" content="Nimbus Chat is a private, browser-based AI chatbot with Gemini and Groq, automatic model fallback, skills, and voice.">
+  <meta name="theme-color" content="#0d0f14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="apple-touch-icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
+  <link rel="stylesheet" href="assets/css/settings.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script type="module">
+    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+    window.pdfjsLib = pdfjsLib;
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#input">Skip to message box</a>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Conversations">
+      <div class="sidebar-head">
+        <div class="brand"><img class="brand-logo" src="assets/images/logo.svg" alt="" width="28" height="28"><span>Nimbus Chat</span></div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close sidebar" data-icon="x"></button>
+      </div>
+      <button class="btn btn-primary new-chat" id="newChatBtn"><span data-icon="plus"></span> New chat</button>
+      <label class="side-search">
+        <span data-icon="search" aria-hidden="true"></span>
+        <input type="search" id="searchInput" placeholder="Search chats" aria-label="Search conversations">
+      </label>
+      <nav class="conv-list" id="convList" aria-label="Conversation list"></nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost" id="settingsBtn2"><span data-icon="settings"></span> Settings</button>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Toggle sidebar" aria-controls="sidebar" data-icon="menu"></button>
+        <div class="dropdown" id="modelDropdown">
+          <button class="btn btn-ghost model-btn" id="modelBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose model"></button>
+          <div class="menu" id="modelMenu" role="listbox" aria-label="Models" hidden></div>
+        </div>
+        <div class="topbar-spacer"></div>
+        <label class="skill-pick" title="Active skill">
+          <span class="sr-only">Active skill</span>
+          <select id="skillSelect" aria-label="Active skill"></select>
+        </label>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Open settings" data-icon="settings"></button>
+      </header>
+
+      <section class="chat" id="chat" aria-label="Conversation">
+        <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      </section>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="attach-preview" id="attachPreview" hidden></div>
+        <div class="composer-box">
+          <button type="button" class="attach-btn" id="attachBtn" aria-label="Attach file" title="Attach image, PDF, text or ZIP" data-icon="upload"></button>
+          <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.md,.markdown,.json,.csv,.zip,text/*" hidden>
+          <textarea id="input" rows="1" placeholder="Message Nimbus… (or drop files)" aria-label="Message" maxlength="32000"></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" data-icon="send"></button>
+          <button type="button" class="send-btn stop" id="stopBtn" aria-label="Stop generating" data-icon="stop" hidden></button>
+        </div>
+        <p class="composer-hint">Enter to send · Shift+Enter new line · Attach images / PDF / ZIP / text · AI can make mistakes</p>
+      </form>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="dropOverlay" class="drop-overlay" hidden aria-hidden="true"><div class="drop-inner">Drop files here</div></div>
+  <noscript><p style="padding:2rem">Nimbus Chat needs JavaScript enabled.</p></noscript>
+  <script type="module" src="assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

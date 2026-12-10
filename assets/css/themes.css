@@ -1,0 +1,46 @@
+/* Dark and light theme tokens */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0f14;
+  --surface: #151821;
+  --surface-2: #1c2030;
+  --surface-3: #252a3d;
+  --border: #262b3a;
+  --border-strong: #363c52;
+  --text: #e8eaf2;
+  --muted: #8b93a7;
+  --accent: #8b98ff;
+  --accent-strong: #6d7dff;
+  --accent-soft: rgba(139, 152, 255, .22);
+  --user-bg: #232a45;
+  --danger: #ff6b7a;
+  --success: #4ade80;
+  --warn: #fbbf24;
+  --code-bg: #0a0c11;
+  --shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f7;
+  --surface-3: #e3e6f1;
+  --border: #e0e3ee;
+  --border-strong: #c9cee0;
+  --text: #171a26;
+  --muted: #646c82;
+  --accent: #4f5df0;
+  --accent-strong: #3d4be0;
+  --accent-soft: rgba(79, 93, 240, .16);
+  --user-bg: #e6e9ff;
+  --danger: #d6293e;
+  --success: #12a150;
+  --warn: #b7791f;
+  --code-bg: #f1f3fa;
+  --shadow: 0 12px 40px rgba(30, 40, 90, .16);
+}
+
+body, .sidebar, .topbar, .composer-box, .modal, .menu, .btn, .input {
+  transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+}

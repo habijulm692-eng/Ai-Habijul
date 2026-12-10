@@ -1,0 +1,63 @@
+/* Responsive behavior */
+@media (min-width: 1600px) {
+  :root { --content-w: 900px; --sidebar-w: 300px; }
+  body { font-size: 16px; }
+}
+
+@media (max-width: 1100px) {
+  :root { --content-w: 760px; }
+}
+
+/* Tablet and below: sidebar becomes an overlay drawer */
+@media (max-width: 900px) {
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; width: min(86vw, 320px); margin-left: 0 !important; transform: translateX(-100%); box-shadow: var(--shadow); }
+  body.sidebar-open .sidebar { transform: none; }
+  .sidebar-close { display: inline-grid; }
+  .backdrop { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(5, 7, 12, .55); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  body.sidebar-open .backdrop { opacity: 1; pointer-events: auto; }
+  .conv-actions { display: flex; }
+  .msg-actions { opacity: 1; }
+  .menu { min-width: min(300px, 88vw); }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .topbar { padding: 8px 10px; gap: 4px; }
+  .skill-pick select { max-width: 112px; }
+  .messages { padding: 16px 12px 24px; gap: 18px; }
+  .composer { padding: 4px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .composer-hint { display: none; }
+  .msg-user .msg-main { max-width: 92%; }
+  .welcome-grid { grid-template-columns: 1fr; }
+  .code-block pre { font-size: 12px; padding: 10px; }
+
+  .modal-backdrop { padding: 0; align-items: end; }
+  .modal, .modal.settings-modal { width: 100%; max-height: 92dvh; height: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .modal.settings-modal { height: 92dvh; }
+  .modal.dialog-sm { max-height: 90dvh; }
+  .settings { flex-direction: column; }
+  .settings-nav { width: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 8px; flex: none; }
+  .settings-nav button { white-space: nowrap; }
+  .settings-pane { padding: 16px 14px 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .row-item { flex-wrap: wrap; }
+  #toasts { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+
+@media (max-width: 380px) {
+  .model-btn { padding: 8px; font-size: 13px; }
+  .skill-pick { display: none; }
+  .brand span { font-size: 15px; }
+}
+
+/* Touch: bigger tap targets, no hover-only controls */
+@media (hover: none) and (pointer: coarse) {
+  .icon-btn { width: 44px; height: 44px; }
+  .icon-btn.sm { width: 36px; height: 36px; }
+  .btn { min-height: 42px; }
+  .msg-actions, .conv-actions { opacity: 1; display: flex; }
+  .send-btn { width: 44px; height: 44px; }
+  input, textarea, select { font-size: 16px; }
+}
+
+@media print { .sidebar, .topbar, .composer, .msg-actions { display: none !important; } body { overflow: visible; } }
